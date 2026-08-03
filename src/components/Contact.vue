@@ -94,8 +94,7 @@
                 <button 
                   type="submit" 
                   class="btn-custom-gold border-0" 
-                  :disabled="isLoading || !isCaptchaVerified"
-                >
+                  :disabled="isLoading">
                   {{ isLoading ? 'Sending...' : 'Submit' }}
                 </button>
               </div>
@@ -145,6 +144,16 @@ const subject = "A User Sent a message from your WebPortfolio";
 const useHCaptcha = ref(true);
 
 const submitForm = async (event) => {
+  const submitForm = async (event) => {
+  // Check if Google reCAPTCHA has been completed
+  if (!isCaptchaVerified.value) {
+    notyf.error("Please complete the reCAPTCHA challenge first!");
+    return; // Stop the form submission
+  }
+
+  isLoading.value = true;
+  // ... rest of your fetch submit code ...
+};
   isLoading.value = true;
   
   // Capture form data (including captchas if loaded dynamically)
