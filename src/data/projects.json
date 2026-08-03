@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "E-commerce API Documentation",
+    "description": "Dynamic E-commerce Workflow Management. The system features dynamic routes for order processing, real time inventory updates, and secure user authentication. It also supports seamless automated order reporting and comprehensive product management. Documented Backend API published publicly using Postman.",
+    "image": "/images/project1.png"
+  },
+  {
+    "id": 2,
+    "title": "Course Booking API Documentation",
+    "description": "RESTful API for managing course enrollments, featuring user registration, authentication, and retrieval of user details. Supports course creation, updates, archiving, activation, and student enrollment. Publicly documented using Postman.",
+    "image": "/images/project2.png"
+  },
+  {
+    "id": 3,
+    "title": "Course Booking App",
+    "description": "A MERN-stack course enrollment system featuring user registration, authentication, and profile management. Authenticated users can create, update, archive, and activate courses. The platform also allows users to browse available courses and enroll seamlessly.",
+    "image": "/images/project3.png"
+  },
+  {
+    "id": 4,
+    "title": "E-commerce App",
+    "description": "MERN E-commerce Platform. The platform features dynamic product catalog with filtering and sorting, real-time search, seamless cart updates, secure checkout, and a comprehensive admin dashboard with real analytics and user management capabilities.",
+    "image": "/images/project4.png"
+  },
+  {
+    "id": 5,
+    "title": "Airline Booking System Mockup",
+    "description": "Side Project: Conceptual design showcasing UI efficiency. Interactive and intuitive UI layouts built for flight searches, visual seat selection mappings, and rapid checkout confirmations, focusing strictly on user experience and web layout accessibility standards.",
+    "image": "/images/project5.png"
+  },
+  {
+    "id": 6,
+    "title": "Airline Booking System Prototype",
+    "description": "Side Project: Interactive full functional simulation prototype. Simulating end-to-end airline booking functionalities, including robust target flight search query criteria, mock payment engine gateways, and state-retained seat management tracking components.",
+    "image": "/images/project6.png"
+  },
+  {
+    "id": 7,
+    "title": "Short Courses Capstone",
+    "description": "Placeholder for your Short courses capstone project. This component layout module will stand in until details of your incoming mini developer product or front-end interface deployment parameters are finalized.",
+    "image": "/images/project7.png"
+  },
+  {
+    "id": 8,
+    "title": "Short Courses Capstone",
+    "description": "Placeholder for your Short courses capstone project. This component layout module will stand in until details of your incoming mini developer product or front-end interface deployment parameters are finalized.",
+    "image": "/images/project8.png"
+  },
+  {
+    "id": 9,
+    "title": "Short Courses Capstone",
+    "description": "Placeholder for your Short courses capstone project. This component layout module will stand in until details of your incoming mini developer product or front-end interface deployment parameters are finalized.",
+    "image": "/images/project9.jpg"
+  }
+]
