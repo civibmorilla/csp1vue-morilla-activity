@@ -64,8 +64,8 @@
 
               <!-- CAPTCHA container (See Task 2 for setup) -->
               <div 
-              class="g-recaptcha" 
-              data-sitekey="6LfEJHMtAAAAAL75G5dALDGMGmc3t6Yb1by8RQtZ" 
+              class="h-captcha" 
+              data-captcha="true" 
               data-theme="dark"
               data-callback="onCaptchaVerified"
               data-expired-callback="onCaptchaExpired"
@@ -193,9 +193,9 @@ const submitForm = async (event) => {
       // Reset verification state
       isCaptchaVerified.value = false;
       
-      // Reset Google reCAPTCHA widget
-      if (window.grecaptcha) {
-        window.grecaptcha.reset();
+      // Reset hCaptcha widget
+      if (window.hcaptcha) {
+        window.hcaptcha.reset();
       }
     } else {
       notyf.error(result.message || "Failed to send message.");
