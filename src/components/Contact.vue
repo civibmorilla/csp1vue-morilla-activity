@@ -63,7 +63,13 @@
               </div>
 
               <!-- CAPTCHA container (See Task 2 for setup) -->
-              <div v-if="useHCaptcha" class="h-captcha" data-captcha="true" data-theme="dark"></div>
+              <div 
+              class="g-recaptcha" 
+              data-sitekey="6LfEJHMtAAAAAL75G5dALDGMGmc3t6Yb1by8RQtZ" 
+              data-theme="dark"
+              data-callback="onCaptchaVerified"
+              data-expired-callback="onCaptchaExpired"
+              ></div>
             </div>
 
             <!-- Socials & Submit Button -->
@@ -85,7 +91,11 @@
 
               <!-- Submit button with loading state support -->
               <div>
-                <button type="submit" class="btn-custom-gold border-0" :disabled="isLoading">
+                <button 
+                  type="submit" 
+                  class="btn-custom-gold border-0" 
+                  :disabled="isLoading || !isCaptchaVerified"
+                >
                   {{ isLoading ? 'Sending...' : 'Submit' }}
                 </button>
               </div>
@@ -110,6 +120,22 @@ const name = ref("");
 const email = ref("");
 const message = ref("");
 const isLoading = ref(false);
+
+const isCaptchaVerified = ref(false);
+
+const onCaptchaVerified = (response) => {
+  isCaptchaVerified.value = true;
+};
+
+const onCaptchaExpired = () => {
+  isCaptchaVerified.value = false;
+};
+
+// Expose callbacks globally so the Google reCAPTCHA script can trigger them
+if (typeof window !== "undefined") {
+  window.onCaptchaVerified = onCaptchaVerified;
+  window.onCaptchaExpired = onCaptchaExpired;
+}
 
 // Access key from the discussion project
 const WEB3FORMS_ACCESS_KEY = "3a59773d-c6de-4454-943b-5957d8b5692b";
@@ -159,9 +185,12 @@ const submitForm = async (event) => {
       email.value = "";
       message.value = "";
       
-      // Reset hCaptcha widget if available
-      if (window.hcaptcha) {
-        window.hcaptcha.reset();
+      // Reset verification state
+      isCaptchaVerified.value = false;
+      
+      // Reset Google reCAPTCHA widget
+      if (window.grecaptcha) {
+        window.grecaptcha.reset();
       }
     } else {
       notyf.error(result.message || "Failed to send message.");
